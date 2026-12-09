@@ -60,26 +60,26 @@ Students, interview candidates, and developers testing polyglot snippets need an
 
 ```mermaid
 graph TD
-    subgraph Client ["React 19 + Vite 6 + Tailwind v4 IDE (`client/pages/IDE.tsx`)"]
-        Monaco["Monaco Editor (`@monaco-editor/react`)"] -->|"HTML / CSS"| Iframe["Sandboxed Browser Iframe Preview"]
-        Monaco -->|"Run (`Ctrl + Enter`)"| ExecReq["Execution Request"]
-        Monaco -->|"Analyze / Fix / Explain / Optimize / AI Write"| AIReq["AI Action Request"]
+    subgraph Client ["React 19 + Vite 6 + Tailwind v4 IDE (client/pages/IDE.tsx)"]
+        Monaco["Monaco Editor (@monaco-editor/react)"] -->|HTML / CSS| Iframe["Sandboxed Browser Iframe Preview"]
+        Monaco -->|Run (Ctrl + Enter)| ExecReq["Execution Request"]
+        Monaco -->|Analyze / Fix / Explain / Optimize / AI Write| AIReq["AI Action Request"]
         Term["ResizableTerminal & DevPilotPanel"]
     end
 
-    subgraph Server ["FastAPI 0.111 + Uvicorn 0.30 (`server/app/main.py`, `:8000`)"]
-        RunRoute["`POST /api/execute/run` (`server/api/routes/execute.py`)"] --> TempDir["`tempfile.TemporaryDirectory()` (15s Timeout, 512 KB Src / 100 KB Out)"]
-        TempDir --> Toolchains["Local `python` / `node` / `gcc` / `g++` / `javac` + `java`"]
-        StreamRoute["`POST /api/execute/analyze-stream` (SSE Proxy)"]
+    subgraph Server ["FastAPI 0.111 + Uvicorn 0.30 (server/app/main.py, :8000)"]
+        RunRoute["POST /api/execute/run (server/api/routes/execute.py)"] --> TempDir["tempfile.TemporaryDirectory() (15s Timeout, 512 KB Src / 100 KB Out)"]
+        TempDir --> Toolchains["Local python / node / gcc / g++ / javac + java"]
+        StreamRoute["POST /api/execute/analyze-stream (SSE Proxy)"]
     end
 
     subgraph External ["LLM Inference API"]
-        Groq["Groq OpenAI-Compatible Chat API (`llama-3.3-70b-versatile`)"]
+        Groq["Groq OpenAI-Compatible Chat API (llama-3.3-70b-versatile)"]
     end
 
     ExecReq --> RunRoute --> Term
     AIReq --> StreamRoute --> Groq
-    StreamRoute -->|"SSE Tokens -> `[DONE]`"| Term
+    StreamRoute -->|SSE Tokens -> [DONE]| Term
 ```
 
 | Subsystem | Stack & Configuration | Notes |
@@ -94,7 +94,7 @@ graph TD
 
 ```mermaid
 flowchart LR
-    Write["1. Write Code or Trigger AI Write"] --> Run["2. Press `Ctrl + Enter` to Execute"]
+    Write["1. Write Code or Trigger AI Write"] --> Run["2. Press Ctrl + Enter to Execute"]
     Run --> Sandbox["3. Isolate in Temp Dir (15s Timeout)"]
     Sandbox --> Output["4. Stream AI Diagnostics or Terminal Output"]
 ```
