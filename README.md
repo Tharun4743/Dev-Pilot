@@ -137,7 +137,7 @@ flowchart TD
 
 ## License
 
-Governed by the [Proprietary License](LICENSE.md) (*Copyright © 2024–2026 Tharunkumar K — All Rights Reserved*). Upstream collaborator repository: [Sanjay105688/DevPilot](https://github.com/Sanjay105688/DevPilot).
+Governed by the [Proprietary License](LICENSE.md) (*Copyright © Tharunkumar K — All Rights Reserved*). Upstream collaborator repository: [Sanjay105688/DevPilot](https://github.com/Sanjay105688/DevPilot).
 
 <!-- =========================================================================
    SEO & RECRUITER METADATA
